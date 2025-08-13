@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting...</title>
+    <script>
+        // Hardcoded mapping of IDs to destination URLs
+        const redirectMap = {
+            "QR-001": "https://example.com/page1",
+            "QR-002": "https://example.com/page2",
+            "QR-003": "https://example.com/page3"
+        };
+
+        // Function to get query parameter by name
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        // Perform redirect based on 'id' parameter
+        window.onload = function() {
+            const id = getQueryParam("id");
+            const destination = redirectMap[id];
+            if (destination) {
+                window.location.href = destination;
+            } else {
+                document.body.innerHTML = "<h2>Error: Invalid or missing QR code ID.</h2>";
+            }
+        };
+    </script>
+</head>
+<body>
+    <p>Redirecting...</p>
+</body>
+</html>
